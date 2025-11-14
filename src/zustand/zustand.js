@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import axios from 'axios'
+import axios from 'axios';
 export const useTodos = create((set, get) => ({
   data: [],
   getTodo: async () => {
@@ -21,24 +21,9 @@ export const useTodos = create((set, get) => ({
       console.error(error);
     }
   },
-  addImg: async (id, imgFile) => {
-  try {
-    const formData = new FormData();
-    formData.append("Images", imgFile);
-    const response = await axios.post(`https://to-dos-api.softclub.tj/api/to-dos/${id}/images`, formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data', 
-      },
-    });
-    console.log(response.data.data);
-    await get().getTodo();
-  } catch (error) {
-    console.error(error);
-  }
-},
   deleteTodo: async (id) => {
     try {
-        await axios.delete(`https://to-dos-api.softclub.tj/api/to-dos?id=${id}`)
+        await axios.delete(`https://to-dos-api.softclub.tj/api/to-dos?id=${id}`);
         await get().getTodo();
     } catch (error) {
         console.error(error);
@@ -46,7 +31,7 @@ export const useTodos = create((set, get) => ({
   },
   deleteImg: async (id) => {
     try {
-        await axios.delete(`https://to-dos-api.softclub.tj/api/to-dos/images/${id}`)
+        await axios.delete(`https://to-dos-api.softclub.tj/api/to-dos/images/${id}`);
         await get().getTodo();
     } catch (error) {
         console.error(error);
@@ -68,19 +53,17 @@ export const useTodos = create((set, get) => ({
   addImg: async (id, imgFile) => {
     try {
         const formData = new FormData();
-      formData.append("Images", imgFile);
+        formData.append("Images", imgFile);
 
-      const response = await axios.post(`https://to-dos-api.softclub.tj/api/to-dos/${id}/images`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data', 
-        },
-      });
-      console.log(response.data.data);
-      await get().getTodo();
+        const response = await axios.post(`https://to-dos-api.softclub.tj/api/to-dos/${id}/images`, formData, {
+          headers: {
+            'Content-Type': 'multipart/form-data', 
+          },
+        });
+        console.log(response.data.data);
+        await get().getTodo();
     } catch (error) {
       console.error(error);
     }
   },
-
-  
 }));
